@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soulmates ❤️‍🩹</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة كلمة المرور -->
+    <div id="password-screen">
+        <div class="password-container">
+            <h2>Soulmates ❤️‍🩹</h2>
+            <input type="password" id="password-input" placeholder="أدخل كلمة المرور">
+            <button id="password-submit">دخول</button>
+            <div id="password-error">كلمة المرور غير صحيحة، حاول مرة أخرى</div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container" id="main-content">
+        <header>
+            <div class="logo">Soulmates <span>❤️‍🩹</span></div>
+            <button class="menu-btn">☰</button>
+            <div class="nav-menu">
+                <div class="nav-item" data-page="home"><span>❤️‍🩹</span> الرئيسية</div>
+                <div class="nav-item" data-page="media"><span>❤️‍🩹</span> الوسائط</div>
+                <div class="nav-item" data-page="notes"><span>❤️‍🩹</span> الملاحظات</div>
+                <div class="nav-item" data-page="voice"><span>❤️‍🩹</span> التسجيلات الصوتية</div>
+                <div class="nav-item" data-page="music"><span>❤️‍🩹</span> الموسيقى المشتركة</div>
+                <div class="nav-item" data-page="timeline"><span>❤️‍🩹</span> الخط الزمني</div>
+                <div class="nav-item" data-page="secrets"><span>❤️‍🩹</span> الرسائل السرية</div>
+                <div class="nav-item" data-page="reasons"><span>❤️‍🩹</span> لماذا أحبك</div>
+                <div class="nav-item" data-page="wishes"><span>❤️‍🩹</span> أمنياتنا</div>
+            </div>
+        </header>
+
+        <!-- الصفحة الرئيسية -->
+        <div class="page active" id="home">
+            <div class="heart-counter">
+                <div class="heart-shape">
+                    <div class="counter">
+                        <h2>عدد اللحظات الجميلة معاً</h2>
+                        <div class="counter-numbers">
+                            <div class="counter-unit">
+                                <div class="counter-value" id="days">0</div>
+                                <div class="counter-label">أيام</div>
+                            </div>
+                            <div class="counter-unit">
+                                <div class="counter-value" id="hours">0</div>
+                                <div class="counter-label">ساعات</div>
+                            </div>
+                            <div class="counter-unit">
+                                <div class="counter-value" id="minutes">0</div>
+                                <div class="counter-label">دقائق</div>
+                            </div>
+                            <div class="counter-unit">
+                                <div class="counter-value" id="seconds">0</div>
+                                <div class="counter-label">ثواني</div>
+                            </div>
+                        </div>
+                        <div class="counter-message">كل ثانية معك كنز لا يعوض</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="birthday-message">
+                <h2>تهنئة عيد الميلاد ❤️‍🩹</h2>
+                <div class="birthday-text" id="birthday-text">كل عام وأنتِ أغلى ما في حياتي. أتمنى لك عيد ميلاد سعيداً مليئاً بالفرح والحب. شكراً لأنك جزء من حياتي.</div>
+                <button class="edit-btn" id="edit-birthday">تعديل التهنئة</button>
+            </div>
+        </div>
+
+        <!-- صفحة الوسائط -->
+        <div class="page" id="media">
+            <h2 class="page-title">معرض الوسائط ❤️‍🩹</h2>
+            
+            <div class="add-form">
+                <h3>إضافة وسائط جديدة</h3>
+                <div class="form-group">
+                    <label for="media-type">نوع الوسائط</label>
+                    <select id="media-type" class="form-control">
+                        <option value="image">صورة</option>
+                        <option value="video">فيديو</option>
+                        <option value="audio">تسجيل صوتي</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="media-file">اختر الملف</label>
+                    <input type="file" id="media-file" class="form-control" accept="image/*,video/*,audio/*">
+                </div>
+                <div class="form-group">
+                    <label for="media-title">عنوان الوسائط</label>
+                    <input type="text" id="media-title" class="form-control" placeholder="أدخل عنواناً للوسائط">
+                </div>
+                <div class="form-group">
+                    <label for="media-description">وصف الوسائط</label>
+                    <textarea id="media-description" class="form-control" placeholder="أدخل وصفاً للوسائط"></textarea>
+                </div>
+                <button class="edit-btn" id="add-media">إضافة الوسائط</button>
+            </div>
+
+            <div class="media-grid" id="media-container">
+                <!-- سيتم إضافة الوسائط هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- صفحة الملاحظات -->
+        <div class="page" id="notes">
+            <h2 class="page-title">ملاحظاتي اللطيفة ❤️‍🩹</h2>
+            
+            <div class="add-form">
+                <h3>إضافة ملاحظة جديدة</h3>
+                <div class="form-group">
+                    <label for="note-title">عنوان الملاحظة</label>
+                    <input type="text" id="note-title" class="form-control" placeholder="أدخل عنواناً للملاحظة">
+                </div>
+                <div class="form-group">
+                    <label for="note-content">محتوى الملاحظة</label>
+                    <textarea id="note-content" class="form-control" placeholder="أدخل محتوى الملاحظة"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="note-date">تاريخ الملاحظة</label>
+                    <input type="date" id="note-date" class="form-control">
+                </div>
+                <button class="edit-btn" id="add-note">إضافة الملاحظة</button>
+            </div>
+
+            <div class="items-container" id="notes-container">
+                <!-- سيتم إضافة الملاحظات هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- صفحة التسجيلات الصوتية -->
+        <div class="page" id="voice">
+            <h2 class="page-title">التسجيلات الصوتية ❤️‍🩹</h2>
+            
+            <div class="add-form">
+                <h3>إضافة تسجيل صوتي جديد</h3>
+                <div class="form-group">
+                    <label for="voice-title">عنوان التسجيل</label>
+                    <input type="text" id="voice-title" class="form-control" placeholder="أدخل عنواناً للتسجيل">
+                </div>
+                <div class="form-group">
+                    <label for="voice-file">اختر ملف صوتي</label>
+                    <input type="file" id="voice-file" class="form-control" accept="audio/*">
+                </div>
+                <div class="form-group">
+                    <label for="voice-description">وصف التسجيل</label>
+                    <textarea id="voice-description" class="form-control" placeholder="أدخل وصفاً للتسجيل"></textarea>
+                </div>
+                <button class="edit-btn" id="add-voice">إضافة التسجيل</button>
+            </div>
+
+            <div class="items-container" id="voice-container">
+                <!-- سيتم إضافة التسجيلات هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- صفحة الموسيقى المشتركة -->
+        <div class="page" id="music">
+            <h2 class="page-title">الموسيقى المشتركة ❤️‍🩹</h2>
+            
+            <div class="add-form">
+                <h3>إضافة أغنية جديدة</h3>
+                <div class="form-group">
+                    <label for="music-title">عنوان الأغنية</label>
+                    <input type="text" id="music-title" class="form-control" placeholder="أدخل عنوان الأغنية">
+                </div>
+                <div class="form-group">
+                    <label for="music-artist">الفنان</label>
+                    <input type="text" id="music-artist" class="form-control" placeholder="أدخل اسم الفنان">
+                </div>
+                <div class="form-group">
+                    <label for="music-file">اختر ملف الأغنية</label>
+                    <input type="file" id="music-file" class="form-control" accept="audio/*">
+                </div>
+                <div class="form-group">
+                    <label for="music-memory">ذكرى مرتبطة بالأغنية</label>
+                    <textarea id="music-memory" class="form-control" placeholder="أدخل الذكرى المرتبطة بهذه الأغنية"></textarea>
+                </div>
+                <button class="edit-btn" id="add-music">إضافة الأغنية</button>
+            </div>
+
+            <div class="items-container" id="music-container">
+                <!-- سيتم إضافة الأغاني هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- صفحة الخط الزمني -->
+        <div class="page" id="timeline">
+            <h2 class="page-title">خطنا الزمني ❤️‍🩹</h2>
+            
+            <div class="add-form">
+                <h3>إضافة لحظة جديدة</h3>
+                <div class="form-group">
+                    <label for="timeline-date">تاريخ اللحظة</label>
+                    <input type="date" id="timeline-date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="timeline-title">عنوان اللحظة</label>
+                    <input type="text" id="timeline-title" class="form-control" placeholder="أدخل عنواناً لللحظة">
+                </div>
+                <div class="form-group">
+                    <label for="timeline-description">وصف اللحظة</label>
+                    <textarea id="timeline-description" class="form-control" placeholder="أدخل وصفاً مفصلاً لللحظة"></textarea>
+                </div>
+                <button class="edit-btn" id="add-timeline">إضافة اللحظة</button>
+            </div>
+
+            <div class="timeline" id="timeline-container">
+                <!-- سيتم إضافة اللحظات هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- صفحة الرسائل السرية -->
+        <div class="page" id="secrets">
+            <h2 class="page-title">الرسائل السرية ❤️‍🩹</h2>
+            
+            <div class="add-form">
+                <h3>إضافة رسالة سرية جديدة</h3>
+                <div class="form-group">
+                    <label for="secret-title">عنوان الرسالة</label>
+                    <input type="text" id="secret-title" class="form-control" placeholder="أدخل عنواناً للرسالة">
+                </div>
+                <div class="form-group">
+                    <label for="secret-content">محتوى الرسالة</label>
+                    <textarea id="secret-content" class="form-control" placeholder="أدخل محتوى الرسالة السرية"></textarea>
+                </div>
+                <button class="edit-btn" id="add-secret">إضافة الرسالة</button>
+            </div>
+
+            <div class="items-container" id="secrets-container">
+                <!-- سيتم إضافة الرسائل هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- صفحة لماذا أحبك -->
+        <div class="page" id="reasons">
+            <h2 class="page-title">لماذا أحبك ❤️‍🩹</h2>
+            
+            <div class="add-form">
+                <h3>إضافة سبب جديد</h3>
+                <div class="form-group">
+                    <label for="reason-content">السبب</label>
+                    <textarea id="reason-content" class="form-control" placeholder="أدخل سبباً جديداً لأحبك"></textarea>
+                </div>
+                <button class="edit-btn" id="add-reason">إضافة السبب</button>
+            </div>
+
+            <div class="items-container" id="reasons-container">
+                <!-- سيتم إضافة الأسباب هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- صفحة الأمنيات -->
+        <div class="page" id="wishes">
+            <h2 class="page-title">أمنياتنا المشتركة ❤️‍🩹</h2>
+            
+            <div class="add-form">
+                <h3>إضافة أمنية جديدة</h3>
+                <div class="form-group">
+                    <label for="wish-title">عنوان الأمنية</label>
+                    <input type="text" id="wish-title" class="form-control" placeholder="أدخل عنواناً للأمنية">
+                </div>
+                <div class="form-group">
+                    <label for="wish-description">وصف الأمنية</label>
+                    <textarea id="wish-description" class="form-control" placeholder="أدخل وصفاً مفصلاً للأمنية"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="wish-priority">الأولوية</label>
+                    <select id="wish-priority" class="form-control">
+                        <option value="high">عالية</option>
+                        <option value="medium">متوسطة</option>
+                        <option value="low">منخفضة</option>
+                    </select>
+                </div>
+                <button class="edit-btn" id="add-wish">إضافة الأمنية</button>
+            </div>
+
+            <div class="items-container" id="wishes-container">
+                <!-- سيتم إضافة الأمنيات هنا ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج رفع الملفات -->
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <h3>جاري رفع الملف ❤️‍🩹</h3>
+            <div id="upload-progress">
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+                <p id="upload-status">جاري الرفع...</p>
+            </div>
+            <button id="upload-cancel" class="edit-btn" style="background: #ff6b6b;">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- نموذج كلمة المرور للرسائل السرية -->
+    <div id="secret-modal" class="modal">
+        <div class="modal-content">
+            <h3>أدخل كلمة المرور</h3>
+            <input type="password" id="secret-password-input" placeholder="كلمة المرور: you love me more">
+            <div class="modal-buttons">
+                <button id="secret-password-submit">فتح</button>
+                <button id="secret-password-cancel">إلغاء</button>
+            </div>
+            <div id="secret-password-error"></div>
+        </div>
+    </div>
+
+    <!-- نموذج عرض الصورة -->
+    <div id="image-modal" class="modal">
+        <div class="modal-content image-modal">
+            <span class="close-btn">&times;</span>
+            <img id="modal-image" src="" alt="">
+            <div id="modal-caption">
+                <h3 id="modal-title"></h3>
+                <p id="modal-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
